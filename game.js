@@ -3,7 +3,7 @@
  */
 'use strict';
 (() => {
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 let W = 10, H = 14; const T = 16;       // grid (per difficulty) & tile px
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const $ = s => document.querySelector(s);
@@ -304,7 +304,7 @@ function accept(b, item, fromDir) {
     case 'pad': {
       // pad accepts everything (surplus/unneeded items are scrapped) so shared lines never jam
       const n = need(); if (!n[item] || (G.delivered[item] || 0) >= n[item]) { G.scrap = (G.scrap || 0) + 1; return true; }
-      G.delivered[item]++; sfx('deliver');
+      G.delivered[item] = (G.delivered[item] || 0) + 1; sfx('deliver');
       if (progress() >= 1) launch();
       return true;
     }
@@ -830,7 +830,7 @@ function beltStep(a, b) {
   if (!bb) { place('belt', b.x, b.y, d, true); rot = d; refreshTools(); }
   else if (bb.t === 'belt' && bb.d === (d + 2) % 4) { /* don't flip opposing */ }
 }
-function endDrag(e) {
+function endDrag() {
   if (!drag) return;
   clearTimeout(drag.lp);
   if (drag.long) { drag = null; setTimeout(hideTip, 1800); return; }
@@ -1050,7 +1050,8 @@ function updateTitle() {
   // challenge from URL
   const q = new URLSearchParams(location.search);
   const ch = $('#challenge');
-  if (q.get('seed') && q.get('time') && DIFF[q.get('d')] && +q.get('seed') === ts) {
+  const qt = +q.get('time'), qd = q.get('d');
+  if (q.get('seed') && qt > 0 && isFinite(qt) && Object.prototype.hasOwnProperty.call(DIFF, qd) && +q.get('seed') === ts) {
     ch.classList.remove('hidden');
     ch.innerHTML = L().challenge(fmt(+q.get('time')), +q.get('b') || 0, L()[q.get('d')]);
   } else ch.classList.add('hidden');
@@ -1123,5 +1124,5 @@ function stopBGM() { clearInterval(bgmTimer); bgmTimer = 0; }
 applyLang();
 requestAnimationFrame(loop);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
-window.__fab = { get G() { return G; }, place, step, progress };
+window.__fab = { get G() { return G; }, place, step, progress, DIFF };
 })();

@@ -87,6 +87,8 @@ if ($method === 'POST') {
     $tf = "$DATA_DIR/throttle_" . substr($ip, 0, 16);
     if (file_exists($tf) && time() - filemtime($tf) < THROTTLE_SEC) out(['error' => 'slow down'], 429);
     @touch($tf);
+    // occasionally clean up old throttle files
+    if (mt_rand(1, 50) === 1) foreach (glob("$DATA_DIR/throttle_*") ?: [] as $f) if (time() - filemtime($f) > 3600) @unlink($f);
 
     $entry = ['name' => $name, 'time' => $time, 'b' => $b, 'seed' => $seed, 'v' => substr((string)($in['v'] ?? ''), 0, 10), 'at' => time()];
     $rank = 0;

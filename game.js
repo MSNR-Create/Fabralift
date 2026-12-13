@@ -3,7 +3,7 @@
  */
 'use strict';
 (() => {
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 let W = 10, H = 14; const T = 16;       // grid (per difficulty) & tile px
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const $ = s => document.querySelector(s);
@@ -76,7 +76,7 @@ const STR = {
 <h3>難易度</h3><ul>
 <li><b>やさしい</b>：10×14マス。ガイド付き・資源は無限</li>
 <li><b>ふつう</b>：11×15マス。精錬炉に<b>石炭（燃料）</b>が必要、鉄板をもう一度精錬した<b>鋼材</b>も必要。資源マスごとに量が有限。枯渇前に新しい鉱脈へ切り替え</li>
-<li><b>むずかしい</b>：12×17マス。<b>組立機</b>で鋼材＋歯車×2＋回路から<b>エンジン</b>を作る。結晶も必要、岩が多く、建物数に上限あり</li></ul>
+<li><b>むずかしい</b>：12×17マス。<b>組立機</b>で鋼材＋歯車×2＋回路から<b>エンジン</b>を作る。結晶も必要、岩が多く、建物は102個まで</li></ul>
 <h3>記録と再開</h3><p>タイムは工場が動いている時間だけ数えます。セーブはありませんが、途中で画面を閉じても次に開くと続きから再開できます。完成したらニックネームで登録、URLで友だちに挑戦状を送れます。</p>
 <p class="note">Fabralift v${VERSION} © MSNR_Create ／ MIT License</p>`
   },
@@ -138,7 +138,7 @@ const STR = {
 <h3>Difficulty</h3><ul>
 <li><b>Easy</b>: 10×14. Guided, ore never runs out</li>
 <li><b>Normal</b>: 11×15. Furnaces burn <b>coal</b>, and <b>steel</b> (re-smelted iron plate) is required. Each ore tile is finite — switch veins before they run dry</li>
-<li><b>Hard</b>: 12×17. Build <b>engines</b> in the assembler (steel + 2 gears + circuit). Crystals required, more rocks, building cap</li></ul>
+<li><b>Hard</b>: 12×17. Build <b>engines</b> in the assembler (steel + 2 gears + circuit). Crystals required, more rocks, building cap (102)</li></ul>
 <h3>Records & resume</h3><p>The timer only runs while your factory runs. There is no save, but if you close the page mid-run it resumes next time. Submit your time with a nickname and send friends a challenge URL.</p>
 <p class="note">Fabralift v${VERSION} © MSNR_Create / MIT License</p>`
   }
@@ -172,7 +172,7 @@ let TOOLS = ALL_TOOLS.filter(t => t !== 'assembler');
 const DIFF = {
   easy:   { w: 10, h: 14, need: { gear: 12, circuit: 12, brick: 10, coal: 10 }, ore: 0, limit: 0, rocks: 4, guide: true, crystal: 0 },
   normal: { w: 11, h: 15, need: { gear: 15, circuit: 15, steel: 10, brick: 12, coal: 15 }, ore: 70, limit: 0, rocks: 8, guide: false, crystal: 0, fuel: true, steel: true },
-  hard:   { w: 12, h: 17, need: { engine: 8, steel: 12, circuit: 10, brick: 15, coal: 15, crystal: 8 }, ore: 45, limit: 70, rocks: 16, guide: false, crystal: 1, fuel: true, steel: true, asm: true }
+  hard:   { w: 12, h: 17, need: { engine: 8, steel: 12, circuit: 10, brick: 15, coal: 15, crystal: 8 }, ore: 45, limit: 102, rocks: 16, guide: false, crystal: 1, fuel: true, steel: true, asm: true }
 };
 const RATE = { drill: 1.4, furnace: 1.1, gear: 1.0, circuit: 1.2, belt: 1.9 /* tiles/s */, bridge: 0.45, assembler: 2.0, steel: 2.0 };
 const FUEL_PER_COAL = 4;

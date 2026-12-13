@@ -109,3 +109,23 @@ footer a{color:var(--dim)}
 #legend-body .lg small{color:var(--dim)}
 #tools button{min-width:0}
 #tools button span:not(.key):not(.rot){font-size:9px;white-space:nowrap;overflow:hidden;max-width:100%}
+
+/* compact layout for small screens: thinner HUD & toolbars so the board gets more room */
+@media (max-height: 700px), (max-width: 360px) {
+  #hud{padding:3px 6px 2px}
+  .hud-top{font-size:12px}
+  #h-mode{display:none}
+  #h-prog-bar{height:4px;margin:2px 0}
+  #h-needs{gap:2px 4px;font-size:10px}
+  #h-needs span{padding:0 3px}
+  #h-needs canvas{width:10px;height:10px}
+  #guide{min-height:0;padding:2px 6px;font-size:11px}
+  #guide small{display:none}
+  #tools{padding:3px 3px 0;gap:2px}
+  #tools button{padding:2px 0 1px}
+  #tools button canvas{width:24px;height:24px}
+  #tools button span:not(.key):not(.rot){display:none}
+  #ctrl{padding:2px 3px 3px;gap:2px}
+  #ctrl button{font-size:14px;padding:2px 0;flex-direction:row;justify-content:center;gap:4px}
+  #ctrl small{font-size:9px}
+}

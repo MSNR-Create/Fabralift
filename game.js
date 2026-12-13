@@ -21,8 +21,8 @@ const STR = {
   ja: {
 
     resInfo: { iron: '精錬炉で鉄板に → 歯車・回路の材料', copper: '精錬炉で銅板に → 回路の材料', stone: '精錬炉でレンガに → 発射台へ', coal: '加工不要。そのまま発射台へ（燃料）', crystal: '加工不要。そのまま発射台へ' },
-    bInfo: { drill: '資源を掘って▲の方向へ出す', belt: 'アイテムを矢印の向きへ運ぶ', furnace: '鉱石・石材を板やレンガに、鉄板を鋼材に変える（ふつう以上は石炭が燃料）', gear: '鉄板2 → 歯車1', circuit: '鉄板1＋銅板1 → 回路1', assembler: '鋼材1＋歯車2＋回路1 → エンジン1', pad: '部品を受け取りロケットを組み立てる（余りは廃棄）', bridge: '後ろから来たアイテムを1マス飛び越えて送る（交差用）' },
-    st: { nofuel: '🔥 燃料（石炭）切れ。石炭を運ぼう', work: '▶ 稼働中', idle: '… 材料待ち', stuck: '⚠ 出口が詰まっています（▲の先が空き・満杯）', dead: '✖ 資源が枯渇。別の鉱脈へ' },
+    bInfo: { drill: '資源を掘って▲の方向へ出す', belt: 'アイテムを矢印の向きへ運ぶ', furnace: '鉱石・石材を板やレンガに、鉄板を鋼材に変える（ふつう以上は石炭が燃料。くっついた炉どうしは燃料を分け合う）', gear: '鉄板2 → 歯車1', circuit: '鉄板1＋銅板1 → 回路1', assembler: '鋼材1＋歯車2＋回路1 → エンジン1', pad: '部品を受け取りロケットを組み立てる（余りは廃棄）', bridge: '後ろから来たアイテムを1マス飛び越えて送る（交差用）' },
+    st: { fuelFull: '⛽ 燃料が満タンのため石炭を受け取れません。石炭を運ぶベルトが止まり、同じベルトの後ろのアイテムも流れません（石炭は別の面から入れよう）', coalStuck: '⛽ 先の精錬炉の燃料が満タンで、石炭が止まっています。後ろのアイテムも流れません（石炭は炉の別の面から入れよう）', nofuel: '🔥 燃料（石炭）切れ。この炉か、くっついた炉に石炭を運ぼう', work: '▶ 稼働中', idle: '… 材料待ち', stuck: '⚠ 出口が詰まっています（▲の先が空き・満杯）', dead: '✖ 資源が枯渇。別の鉱脈へ' },
     left: n => `残り ${n}`, inf: '無限', inside: '中身：', empty: '空き地',
     recipeTitle: '作り方', legendTitle: '資源の見分け方', legendNote: 'マスを長押し（PCはマウスを重ねる）と名前と状態が出ます。上の部品アイコンをタップすると作り方が出ます。', ok: 'はじめる',
     online: '🌐 オンラインランキング', offline: '📱 端末内の記録（サーバーに接続できません）', sendFail: 'サーバーに送れなかったため端末内に保存しました',
@@ -65,6 +65,8 @@ const STR = {
 <li>置いた建物をタップ → 向きを回転</li>
 <li>🗑️削除を選んでタップ（ドラッグで連続削除）</li>
 <li>建物は三角▲の向きへ出力します。ベルトは前後左右どこからでも受け取ります</li>
+<li>上下左右に<b>くっついた精錬炉どうしは燃料を分け合います</b>。石炭は炉の固まりのどこか1か所に入れればOK</li>
+<li>精錬炉の燃料（石炭）が満タンだと石炭は入らず、<b>同じベルトの後ろのアイテムも止まります</b>。石炭は鉱石とは別の面から入れよう</li>
 <li><b>ブリッジ</b>：後ろから来たアイテムを1マス飛び越えて送ります。線の交差に</li>
 <li>マスを<b>長押し</b>で名前と状態、上の部品アイコンを<b>タップ</b>で作り方を表示</li></ul>
 <h3>操作（PC）</h3><ul>
@@ -81,8 +83,8 @@ const STR = {
   en: {
 
     resInfo: { iron: 'Furnace → iron plate → for gears & circuits', copper: 'Furnace → copper plate → for circuits', stone: 'Furnace → brick → to the pad', coal: 'No processing. Straight to the pad (fuel)', crystal: 'No processing. Straight to the pad' },
-    bInfo: { drill: 'Mines ore and outputs toward ▲', belt: 'Carries items along the arrow', furnace: 'Ore/stone → plates/bricks, iron plate → steel (Normal+: burns coal)', gear: '2 iron plates → 1 gear', circuit: '1 iron + 1 copper plate → 1 circuit', assembler: '1 steel + 2 gears + 1 circuit → 1 engine', pad: 'Receives parts and builds the rocket (surplus is scrapped)', bridge: 'Jumps items from behind over one tile (for crossings)' },
-    st: { nofuel: '🔥 Out of fuel — bring coal', work: '▶ Working', idle: '… Waiting for input', stuck: '⚠ Output blocked (nothing ahead of ▲, or full)', dead: '✖ Depleted — move to another vein' },
+    bInfo: { drill: 'Mines ore and outputs toward ▲', belt: 'Carries items along the arrow', furnace: 'Ore/stone → plates/bricks, iron plate → steel (Normal+: burns coal; touching furnaces share fuel)', gear: '2 iron plates → 1 gear', circuit: '1 iron + 1 copper plate → 1 circuit', assembler: '1 steel + 2 gears + 1 circuit → 1 engine', pad: 'Receives parts and builds the rocket (surplus is scrapped)', bridge: 'Jumps items from behind over one tile (for crossings)' },
+    st: { fuelFull: '⛽ Fuel is full, so coal is refused. The coal belt stops, and items behind it on the same belt stop too (feed coal from another side)', coalStuck: '⛽ The furnace ahead has full fuel, so the coal here is stuck and items behind it stop too (feed coal from another side of the furnace)', nofuel: '🔥 Out of fuel — bring coal to this furnace or one touching it', work: '▶ Working', idle: '… Waiting for input', stuck: '⚠ Output blocked (nothing ahead of ▲, or full)', dead: '✖ Depleted — move to another vein' },
     left: n => `${n} left`, inf: 'endless', inside: 'Holds: ', empty: 'Empty ground',
     recipeTitle: 'Recipe', legendTitle: 'Know your resources', legendNote: 'Long-press a tile (hover on PC) to see what it is. Tap a part icon at the top to see its recipe.', ok: 'Start',
     online: '🌐 Online ranking', offline: '📱 On-device records (server unreachable)', sendFail: 'Could not reach the server; saved on this device',
@@ -125,6 +127,8 @@ const STR = {
 <li>Tap a placed building to rotate it</li>
 <li>🗑️ Delete: tap (or drag) to remove</li>
 <li>Machines output toward their ▲. Belts accept items from any side</li>
+<li><b>Furnaces touching each other share fuel</b>, so one coal feed per furnace cluster is enough</li>
+<li>A furnace with full fuel refuses coal, and <b>items behind the coal on that belt stop too</b>. Feed coal from a different side than ore</li>
 <li><b>Bridge</b>: jumps items from behind over one tile — for crossings</li>
 <li><b>Long-press</b> a tile for info; <b>tap</b> a part icon at the top for its recipe</li></ul>
 <h3>PC controls</h3><ul>
@@ -212,7 +216,10 @@ function genMap(seed, diff) {
   patch('copper', 4, 2, far);
   if (diff !== 'easy') patch('copper', 3, 4, far + 3);
   patch('stone', 4, 2, far + 1);
-  patch('coal', 4, 2, far + 1);
+  patch('coal', diff === 'easy' ? 4 : 6, 2, far + 1);
+  // fuel: Normal/Hard get extra coal veins (one coal feed per furnace cluster)
+  if (diff !== 'easy') patch('coal', 5, 3, far + 3);
+  if (diff === 'hard') patch('coal', 5, 3, far + 4);
   if (cfg.crystal) patch('crystal', 3, 7, 20);
   if (diff === 'normal') patch('iron', 3, 5, 20);
   for (let i = 0; i < cfg.rocks; i++) {
@@ -288,7 +295,7 @@ function accept(b, item, fromDir) {
     case 'bridge':
       if (fromDir !== b.d || b.q.length >= 2) return false; b.q.push({ i: item, t: 0 }); return true;
     case 'furnace':
-      if (item === 'coal' && DIFF[G.diff].fuel) { if ((b.fuel || 0) >= 4) return false; b.fuel = (b.fuel || 0) + 1; return true; }
+      if (item === 'coal' && DIFF[G.diff].fuel) { if ((b.fuel || 0) >= 4) { b.coalRej = G.time; return false; } b.fuel = (b.fuel || 0) + 1; return true; }
       if (!smeltOf(item) || b.q.length >= 4) return false; b.q.push(item); return true;
     case 'assembler':
       if (item === 'steel' && b.st < 2) { b.st++; return true; }
@@ -311,6 +318,26 @@ function accept(b, item, fromDir) {
   }
   return false;
 }
+// furnaces touching each other (up/down/left/right) share fuel: find a connected furnace that still has coal
+function sharedFuel(start) {
+  const seen = new Set([start]), q = [start];
+  while (q.length) {
+    const f = q.shift();
+    for (let d = 0; d < 4; d++) {
+      const n = bAt(f.x + DX[d], f.y + DY[d]);
+      if (!n || n.t !== 'furnace' || seen.has(n)) continue;
+      if (n.fuel > 0) return n;
+      seen.add(n); q.push(n);
+    }
+  }
+  return null;
+}
+// true when `item` is coal and the furnace `dist` tiles ahead of b refuses it because its fuel is full
+function coalFullAhead(b, item, dist = 1) {
+  if (item !== 'coal' || !DIFF[G.diff].fuel) return false;
+  const t = bAt(b.x + DX[b.d] * dist, b.y + DY[b.d] * dist);
+  return !!(t && t.t === 'furnace' && (t.fuel || 0) >= 4);
+}
 function push(b, item) { return accept(bAt(b.x + DX[b.d], b.y + DY[b.d]), item, b.d); }
 function made(it) { G.made[it] = (G.made[it] || 0) + 1; }
 
@@ -322,7 +349,8 @@ function step(dt) {
       case 'drill': {
         const r = G.res[b.y][b.x];
         b.stuck = false;
-        if (b.out) { if (push(b, b.out)) b.out = null; else b.stuck = true; }
+        b.coalFull = false;
+        if (b.out) { if (push(b, b.out)) b.out = null; else { b.stuck = true; b.coalFull = coalFullAhead(b, b.out); } }
         if (!b.out && r && (r.a === 0 && DIFF[G.diff].ore ? false : true)) {
           b.tm += dt;
           if (b.tm >= RATE.drill) {
@@ -340,7 +368,7 @@ function step(dt) {
         if (!b.cur && b.q.length) {
           let ok = true;
           if (DIFF[G.diff].fuel) {
-            if ((b.burn || 0) <= 0) { if (b.fuel > 0) { b.fuel--; b.burn = FUEL_PER_COAL; } else { ok = false; b.nofuel = true; } }
+            if ((b.burn || 0) <= 0) { const src = b.fuel > 0 ? b : sharedFuel(b); if (src) { src.fuel--; b.burn = FUEL_PER_COAL; } else { ok = false; b.nofuel = true; } }
             if (ok) b.burn--;
           }
           if (ok) { b.cur = b.q.shift(); b.tm = 0; }
@@ -372,15 +400,16 @@ function step(dt) {
       case 'bridge': {
         b.stuck = false;
         for (const q of b.q) q.t = Math.min(RATE.bridge, q.t + dt);
-        if (b.q.length && b.q[0].t >= RATE.bridge) { if (accept(bAt(b.x + DX[b.d] * 2, b.y + DY[b.d] * 2), b.q[0].i, b.d)) b.q.shift(); else b.stuck = true; }
+        if (b.q.length && b.q[0].t >= RATE.bridge) { if (accept(bAt(b.x + DX[b.d] * 2, b.y + DY[b.d] * 2), b.q[0].i, b.d)) b.q.shift(); else { b.stuck = true; b.coalFull = coalFullAhead(b, b.q[0].i, 2); } }
+        else b.coalFull = false;
         break;
       }
       case 'belt': {
-        const it = b.it; if (!it.length) break;
+        const it = b.it; b.coalFull = false; if (!it.length) break;
         const sp = RATE.belt * dt;
         it[0].p = Math.min(1, it[0].p + sp);
         for (let i = 1; i < it.length; i++) it[i].p = Math.min(it[i - 1].p - 0.5, it[i].p + sp);
-        if (it[0].p >= 1 && push(b, it[0].i)) it.shift();
+        if (it[0].p >= 1) { if (push(b, it[0].i)) it.shift(); else b.coalFull = coalFullAhead(b, it[0].i); }
         break;
       }
     }
@@ -583,6 +612,14 @@ function render() {
   for (const k in G.b) drawBld(c, G.b[k]);
   drawItems(c);
   // hover ghost (pc)
+  if (drag && !drag.long && !G.launching) {
+    const { x, y } = drag.last; const col = drag.del ? '#ff5a5a' : '#ffd040';
+    const X = x * T, Y = y * T, k = 4;
+    P(c, X - 1, Y - 1, T + 2, 1, '#000'); P(c, X - 1, Y + T, T + 2, 1, '#000'); P(c, X - 1, Y - 1, 1, T + 2, '#000'); P(c, X + T, Y - 1, 1, T + 2, '#000');
+    P(c, X, Y, T, 1, col); P(c, X, Y + T - 1, T, 1, col); P(c, X, Y, 1, T, col); P(c, X + T - 1, Y, 1, T, col);
+    P(c, X - 1, Y - 1, k, 2, col); P(c, X - 1, Y - 1, 2, k, col); P(c, X + T - k + 1, Y - 1, k, 2, col); P(c, X + T - 1, Y - 1, 2, k, col);
+    P(c, X - 1, Y + T - 1, k, 2, col); P(c, X - 1, Y + T - k + 1, 2, k, col); P(c, X + T - k + 1, Y + T - 1, k, 2, col); P(c, X + T - 1, Y + T - k + 1, 2, k, col);
+  }
   if (hover && !G.launching && !drag) {
     const { x, y } = hover;
     if (delMode) { c.strokeStyle = '#ff5a5a'; c.strokeRect(x * T + 0.5, y * T + 0.5, T - 1, T - 1); }
@@ -641,7 +678,9 @@ function infoAt(x, y) {
     if (h) h += '<br>';
     h += `<b>${l.blds[b.t]}</b>　<span class="s">${l.bInfo[b.t]}</span>`;
     let st = '';
-    if (b.dead) st = l.st.dead; else if (b.stuck) st = l.st.stuck; else if (b.nofuel) st = l.st.nofuel;
+    if (b.coalFull) st = l.st.coalStuck;
+    else if (b.t === 'furnace' && b.coalRej && G.time - b.coalRej < 1) st = l.st.fuelFull;
+    else if (b.dead) st = l.st.dead; else if (b.stuck) st = l.st.stuck; else if (b.nofuel) st = l.st.nofuel;
     else if (b.t === 'drill') st = b.tm > 0 || b.out ? l.st.work : '';
     else if (b.t === 'furnace') st = b.cur ? l.st.work : l.st.idle;
     else if (b.t === 'gear' || b.t === 'circuit' || b.t === 'assembler') st = b.busy ? l.st.work : l.st.idle;
@@ -1124,5 +1163,5 @@ function stopBGM() { clearInterval(bgmTimer); bgmTimer = 0; }
 applyLang();
 requestAnimationFrame(loop);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
-window.__fab = { get G() { return G; }, place, step, progress, DIFF };
+window.__fab = { get G() { return G; }, place, step, progress, DIFF, newRun, bCount };
 })();

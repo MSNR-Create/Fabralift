@@ -211,8 +211,9 @@ function genMap(seed, diff) {
     }
   }
   const far = diff === 'easy' ? 6 : diff === 'normal' ? 9 : 12;
-  patch('iron', diff === 'hard' ? 4 : 5, 2, far);
-  patch('iron', diff === 'hard' ? 3 : 4, 3, far + 2);
+  patch('iron', 5, 2, far);
+  patch('iron', 4, 3, far + 2);
+  if (diff === 'hard') patch('iron', 4, 3, far + 4); // Hard has ~5 iron consumers (each needs its own drill)
   patch('copper', 4, 2, far);
   if (diff !== 'easy') patch('copper', 3, 4, far + 3);
   patch('stone', 4, 2, far + 1);

@@ -3,7 +3,8 @@
  */
 'use strict';
 (() => {
-const VERSION = '1.2.2';
+const VERSION = '1.2.3';
+const SAVE_FMT = 2; // save-data format; bump + add a step in migrateRun() when the run shape changes
 let W = 10, H = 14; const T = 16;       // grid (per difficulty) & tile px
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const $ = s => document.querySelector(s);
@@ -236,7 +237,7 @@ let tool = 'drill', rot = 1, delMode = false;
 function newRun(seed, diff, practice) {
   const m = genMap(seed, diff);
   G = {
-    v: VERSION, seed, diff, practice: !!practice, w: W, h: H,
+    v: VERSION, fmt: SAVE_FMT, seed, diff, practice: !!practice, w: W, h: H,
     res: m.res, rock: m.rock, pad: m.pad,
     b: {}, // key "x,y" -> building
     time: 0, delivered: {}, made: {}, placed: 0, peak: 0,
@@ -933,10 +934,27 @@ function dirty() { lastHUD = ''; }
 /* ---------------- resume (auto-snapshot) ---------------- */
 function saveRun() { if (G && !G.done) LS.set(K_RUN, G); }
 function clearRun() { LS.del(K_RUN); }
+// Converts runs saved by older builds to the current format, one step at a time.
+function migrateRun(r) {
+  if (!r.fmt) { // v1.0.0 - v1.2.2 (no format number)
+    if (!r.w) { r.w = 10; r.h = 14; } // runs from v1.0.0
+    r.delivered = r.delivered || {}; r.made = r.made || {};
+    for (const k in DIFF[r.diff].need) if (!(k in r.delivered)) r.delivered[k] = 0; // parts added in later versions
+    r.fmt = 2;
+  }
+  // if (r.fmt === 2) { ...convert...; r.fmt = 3; }
+  return r.fmt === SAVE_FMT;
+}
+// Ask the browser not to evict our localStorage (ranking, settings, suspended run). Called after a user action.
+let persistAsked = false;
+function askPersist() {
+  if (persistAsked) return; persistAsked = true;
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) {}
+}
 function loadRun() {
   const r = LS.get(K_RUN, null);
-  if (!r || !r.b || !DIFF[r.diff]) return null;
-  if (!r.w) { r.w = 10; r.h = 14; } // runs from v1.0.0
+  if (!r || typeof r !== 'object' || !r.b || !DIFF[r.diff]) return null;
+  if (!migrateRun(r)) return null; // newer format than this build: keep it stored, just don't load
   if (!r.practice && r.seed !== todaySeed()) { /* yesterday's run: still resumable, but marked */ }
   return r;
 }
@@ -950,6 +968,7 @@ window.addEventListener('pagehide', saveRun);
 function show(id) { $$('.scr').forEach(s => s.classList.toggle('active', s.id === id)); }
 function closeOv() { $$('.ov').forEach(o => { if (o.id !== 'ov-pause' && o.id !== 'ov-result') o.classList.add('hidden'); }); }
 function startGame(seed, diff, practice) {
+  askPersist();
   newRun(seed, diff, practice);
   enterGame();
 }
